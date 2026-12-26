@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -52 480 480" >
+    <defs>
+        <linearGradient id="st-satin" x1="30%" y1="0%" x2="70%" y2="100%">
+            <stop offset="0" stop-color="#18181a"/>
+            <stop offset=".48" stop-color="#626266"/>
+            <stop offset="1" stop-color="#18181a"/>
+        </linearGradient>
+    </defs>
+    <rect x="-50" y="-52" width="480" height="480" rx="100" fill="white"/>
+    <path d="M114 4H380L341 67H243V302C294 282 296 243 264 231V160C394 202 354 340 243 340V371H182V333H2L53 256H182V67H110C68 67 53 99 90 112L161 142V219L57 177C4 158 -11 115 4 88L35 42Q65 4 114 4Z" fill="url(#st-satin)"/>
+</svg>

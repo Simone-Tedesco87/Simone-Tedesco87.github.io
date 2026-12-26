@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Data center e intelligenza artificiale</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#fffbf2;--ink:#153943;--accent:#12525b;--mark:#ae3827;--note:#e6f4ee}
+.dark{--bg:#091e2a;--ink:#fff5da;--accent:#85efd2;--mark:#ff927b;--note:#123440}
+body{margin:0;background:transparent;font:16px/1.55 system-ui,sans-serif}
+dialog{background:var(--bg);color:var(--ink);border:0;border-radius:22px;width:min(635px,93vw);max-height:90dvh;padding:clamp(20px,5vw,44px);box-shadow:0 24px 80px #011b2738}
+dialog::backdrop{background:#03161c52}
+header{display:flex;align-items:center;justify-content:space-between;color:var(--accent);font:600 13px monospace;letter-spacing:.04em}
+button{color:inherit;background:transparent;cursor:pointer;font:26px sans-serif;border:0;width:42px;height:42px;border-radius:50%}
+button:hover{background:var(--note)}
+h1{font:700 clamp(29px,5vw,40px)/1.07 Georgia,serif;letter-spacing:-.04em;margin:20px 0}
+h1::before{content:'// ';font:normal .62em monospace;color:var(--mark)}
+h2{font-size:17px;margin:22px 0 4px}
+p{margin:0}
+aside{margin-top:24px;padding:15px 18px;font-size:15px;border-radius:12px;background:var(--note);color:var(--accent)}
+</style>
+</head>
+<body>
+<dialog aria-labelledby="titolo">
+<header><span>PROGETTO UNIVERSITARIO</span><button id="close" aria-label="Chiudi">×</button></header>
+<h1 id="titolo">Data center e intelligenza artificiale</h1>
+<p>Come cambia il giudizio delle persone quando immaginano un data center vicino a casa? È la domanda da cui sono partito per studiare la percezione di queste infrastrutture in Italia.</p>
+<h2>Come ho lavorato</h2>
+<p>Ho raccolto le risposte con Google Forms, verificato e codificato i dati in Excel e confrontato i diversi scenari attraverso tabelle e grafici.</p>
+<aside>Il progetto finale è stato approvato. Condividerò i grafici e i risultati dopo la proclamazione.</aside>
+</dialog>
+<script>
+const box=document.querySelector('dialog');
+const en=new URLSearchParams(location.search).get('lang')==='en';
+const closeButton=document.querySelector('#close');
+document.documentElement.classList.toggle('dark',location.hash==='#dark');
+if(en){
+ document.documentElement.lang='en';
+ document.querySelector('header span').textContent='UNIVERSITY PROJECT';
+ document.title=document.querySelector('h1').textContent='Data centres and artificial intelligence';
+ const paragraphs=document.querySelectorAll('p');
+ paragraphs[0].textContent='How do people’s views change when they imagine a data centre near their home? That question guided my study of public attitudes towards data centres in Italy.';
+ document.querySelector('h2').textContent='My approach';
+ paragraphs[1].textContent='I collected responses using Google Forms, checked and coded the data in Excel, and compared the scenarios using tables and charts.';
+ document.querySelector('aside').textContent='My final project has been approved. I’ll share the charts and findings after my graduation ceremony.';
+ closeButton.setAttribute('aria-label','Close');
+}
+if(window.parent===window){
+ closeButton.hidden=true;
+ box.addEventListener('cancel',e=>e.preventDefault());
+}else{
+ closeButton.onclick=()=>box.close();
+ box.onclose=()=>parent.postMessage('chiudi-ricerca','*');
+ box.onclick=e=>{
+  const r=box.getBoundingClientRect();
+  if(e.target===box && (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))box.close();
+ };
+}
+box.showModal();
+</script>
+</body></html>
