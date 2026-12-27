@@ -34,9 +34,11 @@
   @media(min-width:821px) and (max-width:1070px){
     .navbar .nav-links{gap:clamp(10px,calc(10vw - 72px),35px)}
   }
-  @media(max-width:820px){
-    .navbar .nav-links a[href="#passioni"] {position:absolute;top:6px;left:calc(4% + 48px);font-size:13px;line-height:18px}
-  }
+ @media(max-width:820px){
+    .navbar .nav-links a {
+        font-size: min(3vw, 14px);
+    }
+}
   #passioni {scroll-margin-top:18px;background:var(--paper);color:var(--ink);padding-top:0}
   #passioni h2 {font:700 clamp(30px,4vw,37px)/1.2 var(--serif);letter-spacing:-.04em;margin-bottom:32px;color:inherit}
   .passioni-grid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
@@ -105,11 +107,14 @@
     blocco.lastElementChild.append(pulsante);
     return pulsante;
   });
-  function traduci(){
-    const en=lingua()==='en';
+const mobile = matchMedia("(max-width:820px)");
+mobile.addEventListener("change", traduci);
+
+function traduci(){    const en=lingua()==='en';
     blocco.firstElementChild.textContent=en?'Beyond the code.':'Oltre il codice.';
-    voce.textContent=en?'Beyond the code':'Oltre il codice';
-    chiudi.setAttribute('aria-label',en?'Close':'Chiudi');
+voce.textContent = mobile.matches
+    ? (en ? 'Hobbies' : 'Hobby')
+    : (en ? 'Beyond the code' : 'Oltre il codice');    chiudi.setAttribute('aria-label',en?'Close':'Chiudi');
     pulsanti.forEach((b,i)=>b.querySelector('span').textContent=schede[i][lingua()][0]);
   }
   traduci();
