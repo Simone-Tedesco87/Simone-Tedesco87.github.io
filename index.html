@@ -120,7 +120,9 @@
 #projects #tartufo:after{display:none}
 #tartufo>div{min-width:0}
 #tartufo .label-t{font: bold 12px/1.5 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--terra)}
-#projects #tartufo h3{font:bold clamp(32px,3.8vw,52px)/1.06 var(--serif);letter-spacing:-.04em;margin:12px 0 18px;color:inherit}
+#projects #tartufo .tartufo-title{display:flex;align-items:center;gap:clamp(8px,1vw,14px);margin:12px 0 18px}
+#projects #tartufo .tartufo-title .project-icon{width:clamp(32px,3.8vw,52px);height:auto;color:var(--ink);flex:none}
+#projects #tartufo h3{font:bold clamp(32px,3.8vw,52px)/1.06 var(--serif);letter-spacing:-.04em;margin:0;color:inherit}
 #projects #tartufo p{margin:0 0 15px;text-align:left;color:inherit;font-size:16px;line-height:1.55}
 #projects #tartufo .project-tags,#projects #tartufo .project-actions{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px;margin:20px 0 0}
 #projects #tartufo .project-tags span{padding:5px 10px;border-radius:6px}
@@ -411,7 +413,39 @@ body.dark-mode #projects #tartufo .project-actions a{background:#18665c;border-c
 <div class="tartufo-top">
 <div class="tartufo-intro">
 <div class="label-t">01 / 02 &nbsp; · &nbsp; <span lang="it">App Android privata</span><span lang="en">Private Android app</span></div>
+<div class="tartufo-title">
+<svg class="project-icon" xmlns="http://www.w3.org/2000/svg" width="50" height="50"
+                        viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+
+                        <!-- Smartphone -->
+                        <rect x="14" y="3" width="36" height="58" rx="7" />
+
+                        <!-- Altoparlante -->
+                        <path d="M27 8 H37" />
+
+                        <!-- Tartufo -->
+                        <path d="M23 27
+                 Q22 22 28 21
+                 Q33 16 38 22
+                 Q45 23 44 31
+                 Q47 37 40 40
+                 Q36 46 30 43
+                 Q23 45 21 38
+                 Q17 32 23 27Z" />
+
+                        <!-- Venature -->
+                        <path d="M28 29 L31 26 L31 24" />
+                        <path d="M25 35 L28 33 L26 31" />
+                        <path d="M33 39 L35 35 L38 37" />
+                        <path d="M37 28 L36 31 L40 32" />
+
+                        <!-- Barra inferiore -->
+                        <path d="M27 56 H37" />
+
+                    </svg>
 <h3>La casa dei tartufi</h3>
+</div>
 <p>Ho creato quest’app per mio padre. Al rientro da ogni uscita registra il peso dei tartufi raccolti. Dai nostri telefoni possiamo sfogliare il diario e confrontare le raccolte mese per mese.</p>
 <p><span lang="it">La demo web usa dati separati dal nostro diario di famiglia.</span><span lang="en">The web demo is separate from our private family records.</span></p>
 </div>
