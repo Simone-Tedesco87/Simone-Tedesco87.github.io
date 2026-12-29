@@ -126,6 +126,21 @@
 #projects #tartufo .project-tags span{padding:5px 10px;border-radius:6px}
 #projects #tartufo .project-actions a{width:auto;margin:0;padding:11px 15px;display:inline-flex;align-items:center;gap:7px;line-height:1.4;font-weight:600;white-space:normal}
 #projects #tartufo .code-button{color:var(--ink);background:transparent;border:1px solid currentColor}
+#projects #tartufo{padding:clamp(22px,3vw,38px) clamp(22px,3.8vw,46px)}
+#tartufo .tartufo-top{display:grid;grid-template-columns:minmax(0,1fr) 212px;align-items:center;gap:clamp(28px,4vw,60px)}
+#projects #tartufo p{max-width:none;width:auto;color:var(--ink)!important}
+#projects #tartufo .tartufo-intro p:last-child{margin:0;font-size:15px}
+#projects #tartufo .project-actions{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;width:100%}
+#projects #tartufo .project-actions a{box-sizing:border-box;width:100%;display:flex;justify-content:center;align-items:center;gap:8px;min-height:45px;padding:10px 12px;font-family:inherit;font-size:15px;line-height:1.35;font-weight:600;border-radius:10px}
+#projects #tartufo .project-actions a{background:#135c55;color:#fff;border:1px solid #135c55}
+body.dark-mode #projects #tartufo .project-actions a{background:#18665c;border-color:#419b87}
+#projects #tartufo .project-actions a:hover{filter:brightness(1.13)}
+@media(max-width:850px){
+ #tartufo .tartufo-top{grid-template-columns:minmax(0,1fr);gap:18px}
+ #projects #tartufo .project-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+}
+@media(max-width:430px){#projects #tartufo .project-actions{grid-template-columns:minmax(0,1fr)}}
 #tartufo details{margin-top:23px;border-block:1px solid color-mix(in srgb,var(--ink) 24%,transparent)}
 #tartufo summary{cursor:pointer;list-style:none;padding:13px 0;display:flex;align-items:center;justify-content:space-between;font-weight:bold;color:var(--aqua)}
 #tartufo summary::-webkit-details-marker{display:none}
@@ -393,10 +408,13 @@
 
             <article class="project-card" id="tartufo">
 <div>
+<div class="tartufo-top">
+<div class="tartufo-intro">
 <div class="label-t">01 / 02 &nbsp; · &nbsp; <span lang="it">App Android privata</span><span lang="en">Private Android app</span></div>
 <h3>La casa dei tartufi</h3>
 <p>Ho creato quest’app per mio padre. Al rientro da ogni uscita registra il peso dei tartufi raccolti. Dai nostri telefoni possiamo sfogliare il diario e confrontare le raccolte mese per mese.</p>
 <p><span lang="it">La demo web usa dati separati dal nostro diario di famiglia.</span><span lang="en">The web demo is separate from our private family records.</span></p>
+</div>
 <div class="project-actions">
 
                         <a href="https://simone-tedesco87.github.io/diario-tartufi/" target="_blank"
@@ -431,6 +449,7 @@
                         </a>
 
                     </div>
+</div>
 <details><summary><span lang="it">Scopri il progetto</span><span lang="en">Explore the project</span></summary>
 <div class="tartufo-detail">
 <div class="tartufo-copy">
