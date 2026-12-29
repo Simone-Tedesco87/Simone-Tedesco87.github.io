@@ -161,11 +161,13 @@ body.dark-mode #projects #tartufo .project-actions a{background:#18665c;border-c
 #projects #tartufo .project-tags span{padding:5px 8px}#projects #tartufo p{color:var(--ink)!important}
 </style>
 <style>
-#projects .project-card:last-of-type::after{content:"03 / 03"}
+#projects #thesis::after,html[lang=it] #thesis [lang=en],html[lang=en] #thesis [lang=it]{display:none}
+#projects #thesis .thesis-label{display:flex;align-items:baseline;gap:12px;margin:0 0 15px;text-align:left}
+#thesis .thesis-label b{white-space:nowrap}
 #projects #st-tv::after,html[lang=it] #st-tv [lang=en],html[lang=en] #st-tv [lang=it]{display:none}
 #projects #st-tv{padding:clamp(22px,3vw,38px) clamp(22px,3.8vw,46px);text-align:left;color:var(--ink);background:#dff1ed!important}
 body.dark-mode #projects #st-tv{background:#102636!important}
-#st-tv .tv-label{font:bold 12px/1.5 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--terra)}
+#thesis .thesis-label,#st-tv .tv-label{font:bold 12px/1.5 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--terra)}
 #projects #st-tv h3{display:flex;align-items:center;gap:14px;font:bold clamp(32px,3.8vw,52px)/1.06 var(--serif);letter-spacing:-.04em;margin:12px 0 18px;color:inherit}
 #projects #st-tv .project-icon{width:clamp(32px,3.8vw,52px);height:auto;color:inherit}
 #projects #st-tv p{max-width:none;color:inherit;font-size:16px;line-height:1.55;text-align:left;margin:0}
@@ -590,7 +592,12 @@ body.dark-mode #projects #st-tv{background:#102636!important}
  buttons.forEach((b,i)=>b.addEventListener('click',()=>preview(i===1)));
 })();
 </script>
-<article class="project-card">
+<article class="project-card" id="thesis">
+                <div class="thesis-label">
+                    <b>03 / 03</b><span aria-hidden="true">·</span>
+                    <span lang="it">Tesi triennale in Informatica per le Aziende Digitali</span>
+                    <span lang="en">Bachelor’s thesis in Computer Science for Digital Business</span>
+                </div>
 
                 <div class="project-heading">
 
