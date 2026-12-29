@@ -871,5 +871,38 @@ body.dark-mode #projects #st-tv{background:#102636!important}
  translate();
 })();
 </script>
+<script>
+(()=>{
+ const skip='st-analytics:exclude:v1';
+ function record(event){
+   try {
+     if(location.hostname!=='simone-tedesco87.github.io'||localStorage.getItem(skip)==='1'||navigator.globalPrivacyControl===true)return;
+     fetch('https://fsoeintiofkilwpjurjf.supabase.co/rest/v1/rpc/st_track',{method:'POST',headers:{apikey:'sb_publishable_yJTyKUhEn7p7e74z5LmfPg_n64L_lOz','Content-Type':'application/json'},body:JSON.stringify({p_event:event}),keepalive:true,referrerPolicy:'no-referrer',credentials:'omit',redirect:'error'}).then(r=>{if(!r.ok)console.warn('ST Analytics',r.status)}).catch(()=>{});
+   }catch{}
+ }
+ function view(){
+   if(document.visibilityState!=='visible')return;
+   document.removeEventListener('visibilitychange',view);
+   record('page_view');
+ }
+ document.addEventListener('visibilitychange',view);
+ view();
+ const links=[
+ ['.cv-buttons a','cv'],['#open-research','ricerca'],['#tartufo a.demo-button','demo'],
+ ['#tartufo a.code-button','codice_demo'],['#contact a[href*="linkedin.com"]','linkedin'],
+ ['#contact a[href*="github.com"]','github'],['a[href^="mailto:"],#copy-email','email']
+ ];
+ function click(e){
+   if(e.type==='auxclick'&&e.button!==1)return;
+   for(const [selector,event] of links)if(e.target.closest(selector)){record(event);return}
+ }
+ document.addEventListener('click',click,true);
+ document.addEventListener('auxclick',click,true);
+ for(const [id,event] of [['tartufo','tartufi'],['st-tv','st_tv']]){
+   const d=document.querySelector('#'+id+' details');
+   d?.addEventListener('toggle',()=>{if(d.open)record(event)});
+ }
+})();
+</script>
 </body>
 </html>

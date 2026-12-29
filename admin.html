@@ -1,0 +1,213 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ST Analytics | Area privata</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MMd1Gp0r6rWyCfAEtUgrGhiTrL8sWFACX2hq9xmvp6o='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://fsoeintiofkilwpjurjf.supabase.co; form-action 'none'; base-uri 'none'">
+<style>
+*{box-sizing:border-box}body{margin:0;--ink:#eefaf7;--muted:#a3b8bd;--edge:#ffffff20;--mint:#66ecc4;--panel:#0a1c24f5;--base:#05131b;--pic:url(neon.webp);--veil:#02151a48;--accent:#ffb19b;background:var(--base);color:var(--ink);font:15px 'DM Sans',sans-serif}
+body.day{--ink:#123b40;--muted:#47636a;--edge:#15464426;--mint:#096753;--panel:#fffdf7f7;--base:#f3f5ef;--pic:url(alba.webp);--veil:#f9fff72b;--accent:#ac4732}
+header{background:linear-gradient(180deg,var(--veil) 55%,var(--base)),var(--pic) center 68%/cover;height:440px;position:absolute;inset:0 0 auto;z-index:-1}
+main{width:min(1160px,88%);margin:auto;padding-bottom:24px}
+nav,.flex,.row,.left{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.left{justify-content:flex-start}nav{height:82px;border-bottom:1px solid var(--edge)}img{width:47px;filter:invert(1) brightness(1.4)}.day img{filter:none}
+.brand{font:bold 23px 'Space Grotesk';letter-spacing:-1px}.small,small{font:12px 'DM Mono',monospace;letter-spacing:.06em}small{color:var(--muted)}
+h1{font:600 52px/1.1 'Lora',serif;letter-spacing:-2px;margin:10px 0 0}.intro{padding:42px 0 29px;align-items:end}.intro small{color:var(--ink);letter-spacing:.11em}
+.box,.period{background:var(--panel);border:1px solid var(--edge);border-radius:18px;box-shadow:0 8px 26px #00232e09}
+.period{padding:12px 17px;border-radius:10px;font-weight:600}.demo{border:1px solid var(--edge);font-size:11px;padding:7px 12px;border-radius:25px;color:var(--accent);background:var(--panel);letter-spacing:.09em}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:24px 0}
+.stat{padding:0 26px;border-right:1px solid var(--edge)}.stat:last-child{border:0}.stat strong{font:600 40px 'Space Grotesk';letter-spacing:-1.6px}.stat .flex{margin:5px 0}.stat label{font-weight:600}.stat footer{color:var(--muted);font-size:13px}.up{color:var(--mint);font-weight:bold}
+.grid{display:grid;grid-template-columns:1.75fr 1fr;gap:18px;margin:18px 0}.grid .box{padding:26px;min-width:0}h2{font-size:20px;margin:0 0 4px;letter-spacing:-.55px}p{margin:0;color:var(--muted);font-size:14px}
+svg{display:block;flex-shrink:0}.tabs{display:flex;border:1px solid var(--edge);border-radius:9px;padding:3px;gap:2px}.tabs b{padding:6px 12px;font-size:13px;color:var(--muted)}.tabs b:first-child{background:var(--mint);color:var(--base);border-radius:6px}
+#chart{margin:22px 0 0;width:100%;height:238px}
+.row{margin-top:17px;font-size:14px}.rail{background:var(--edge);height:5px;border-radius:10px;margin-top:6px}.rail div{background:var(--mint);height:100%;border-radius:10px}
+.privacy{padding:20px 26px}.privacy p{margin-top:4px}.switch{width:46px;background:var(--mint);height:26px;padding:4px;border-radius:30px}.switch:after{content:'';display:block;margin-left:auto;background:var(--base);width:18px;height:18px;border-radius:50%}
+.shield{color:var(--mint);padding:10px;border:1px solid var(--edge);border-radius:12px}
+@media(max-width:850px){main{width:92%}.stats{grid-template-columns:1fr 1fr;row-gap:22px}.stat:nth-child(2){border:0}.grid{grid-template-columns:1fr}.stat{padding:0 15px}.stat strong{font-size:32px}.stat footer{font-size:11px}.stat svg{width:50px}.stat label{font-size:13px}h1{font-size:36px}.intro{display:block;padding:28px 0 18px}.period{width:fit-content;margin-top:19px;padding:8px 12px;font-size:13px}.small,small{font-size:10px}.brand{font-size:19px}nav{height:66px}img{width:36px}.demo{font-size:10px}.grid .box,.privacy{padding:18px}.tabs b{padding:5px 8px}h2{font-size:17px}p{font-size:12px}.shield,.status{display:none}#chart{height:188px}.grid{margin:12px 0;gap:12px}.privacy b{font-size:14px}.privacy .left:last-child{flex-shrink:0}.privacy .left:first-child{min-width:0}}
+[hidden]{display:none!important}
+body{font-family:"DM Sans",system-ui,sans-serif}
+.brand,.stat strong{font-family:"Space Grotesk",system-ui,sans-serif}
+small{font-family:monospace}
+header{height:clamp(390px,56vh,590px)}
+body:has(#gate:not([hidden])) header{height:100%;min-height:720px}
+button,input{font:inherit;color:inherit}
+button{border:1px solid var(--edge);background:var(--panel);border-radius:9px;padding:9px 14px;cursor:pointer;font-size:14px;font-weight:600}
+button:hover{border-color:var(--mint)}
+button:disabled{opacity:.6;cursor:progress}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#login{width:min(440px,100%);margin:clamp(42px,10vh,140px) auto;padding:clamp(22px,4vw,40px)}
+#login small{color:var(--mint)}
+#login h1{font-size:44px;margin:12px 0}
+#login label{display:block;font-weight:600;margin-top:22px;font-size:14px}
+#login label.left{display:flex;font-size:13px;font-weight:400;gap:7px}
+input:not([type=checkbox]){background:var(--base);border:1px solid var(--edge);border-radius:9px;width:100%;padding:13px;display:block;margin-top:8px;font-size:16px}
+input[type=checkbox]{accent-color:var(--mint);width:18px;height:18px;margin:0}
+#enter{margin-top:24px;width:100%;color:var(--base);background:var(--mint);padding:14px;font-size:16px}
+#error:not(:empty){margin-top:16px;color:var(--accent)}
+.tabs button{padding:7px 10px;font-size:13px;border:none;background:transparent;color:var(--muted)}
+.tabs [aria-pressed=true]{background:var(--mint);color:var(--base);border-radius:6px}
+#sync{font-size:13px;margin:14px 0;min-height:18px}
+.switch{border:0}
+.switch[aria-checked=false]{background:var(--muted)}
+.switch[aria-checked=false]:after{margin:0}
+.grid{align-items:start}
+.grid>section:first-child{align-self:stretch}
+#chart{height:275px;overflow:visible}
+#clicks .row{margin-top:10px;font-size:13px}
+.rail{margin-top:4px;height:4px}
+#detail{font-size:13px;text-align:center;margin:10px 0}
+#series{margin-top:12px;font-size:13px;color:var(--muted)}
+#series summary{cursor:pointer}
+#series div{max-height:200px;overflow:auto}
+#series p{display:flex;justify-content:space-between;margin:9px}
+.grid .flex{flex-wrap:wrap}
+.stat{min-width:0}
+.stat strong{font-size:clamp(25px,3vw,40px)}
+.stat svg{max-width:38%}
+@media(max-width:600px){#session{gap:4px}#session button{padding:7px;font-size:12px}.brand{gap:6px;font-size:17px}.stat{padding:0 10px}.stat .flex{gap:3px}#chart{height:185px}.tabs button{padding:8px}.grid .box{padding:16px}.stat label{font-size:12px}.privacy{gap:8px}}
+</style>
+</head><body><header></header><main>
+<nav><div class="left brand"><img alt="ST" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20382%20376%22%20aria-hidden%3D%22true%22%20focusable%3D%22false%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22st-satin%22%20x1%3D%2230%25%22%20y1%3D%220%25%22%20x2%3D%2270%25%22%20y2%3D%22100%25%22%3E%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2318181a%22/%3E%20%3Cstop%20offset%3D%22.48%22%20stop-color%3D%22%2378787b%22/%3E%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2318181a%22/%3E%20%3C/linearGradient%3E%20%3C/defs%3E%20%3Cpath%20d%3D%22M114%204H380L341%2067H243V302C294%20282%20296%20243%20253%20231V160C394%20202%20354%20340%20243%20340V371H182V333H2L53%20256H182V67H110C68%2067%2053%2099%2090%20112L172%20142V219L57%20177C4%20158%20-11%20115%204%2088L35%2042Q65%204%20114%204Z%22%20fill%3D%22url%28%23st-satin%29%20%23252529%22/%3E%20%3C/svg%3E">Analytics</div><div id="session" hidden class="left"><button id="refresh">Aggiorna</button><button id="out">Esci</button></div></nav>
+<section id="gate">
+<form class="box" id="login" method="post">
+<small>ST ANALYTICS &nbsp; / &nbsp; AREA PRIVATA</small>
+<h1>Accedi</h1>
+<p>Consulta le statistiche del tuo portfolio.</p>
+<label>Email<input id="email" type="email" required autocomplete="username"></label>
+<label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+<label class="left"><input id="remember" type="checkbox">Ricorda la mia email su questo browser</label>
+<button id="enter" type="submit">Entra nel pannello →</button>
+<p id="error" role="alert"></p>
+</form>
+</section>
+<section id="dashboard" hidden>
+<div class="intro flex"><div><small>SIMONE TEDESCO &nbsp; / &nbsp; PORTFOLIO</small><h1>Visualizzazioni</h1></div><div class="period left"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M3 11h18"/></svg><span id="today"></span></div></div>
+<div class="stats box" id="stats"></div>
+<p id="sync" role="status"></p><div class="grid"><section class="box"><div class="flex"><div><h2>Andamento</h2><p><span id="range"></span></p></div><div class="tabs"><button value="7" aria-pressed="true">7 gg</button><button value="30" aria-pressed="false">30 gg</button><button value="365" aria-pressed="false">1 anno</button></div></div><svg id="chart" aria-hidden="true"></svg><p id="detail"></p><details id="series"><summary>Valori giornalieri</summary><div id="daily"></div></details></section>
+<section class="box"><h2>Clic sul portfolio</h2><p id="interval"></p><div id="clicks"></div></section></div>
+<section class="box flex privacy"><div class="left"><div class="shield"><svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M12 2L3 6V12Q4 19 12 22Q20 19 21 12V6Z M8 12l3 3 5-6"/></svg></div><div><b>Escludi le mie visite da questo browser</b><p id="pref"></p></div></div><div class="left"><span class="up status" id="state"></span><button class="switch" id="exclude" role="switch" aria-label="Escludi questo browser" aria-checked="false"></button></div></section></section></main><script>
+let path=pts=>pts.reduce((a,[x,y],i)=>{if(!i)return 'M'+x+' '+y;let [u,t]=pts[i-1],m=(u+x)/2;return a+' C'+m+' '+t+' '+m+' '+y+' '+x+' '+y},'')
+let line=(pts,h,id)=>'<defs><linearGradient id="g'+id+'" x2="0" y2="1"><stop stop-color="var(--mint)" stop-opacity=".32"/><stop offset="1" stop-color="var(--mint)" stop-opacity="0"/></linearGradient></defs><path d="'+path(pts)+'V'+h+'H'+pts[0][0]+'Z" fill="url(#g'+id+')"/><path d="'+path(pts)+'" stroke="var(--mint)" stroke-width="'+(id===9?3:2)+'" fill="none"/>'
+'use strict';
+const $=id=>document.getElementById(id),base='https://fsoeintiofkilwpjurjf.supabase.co',key='sb_publishable_yJTyKUhEn7p7e74z5LmfPg_n64L_lOz',skip='st-analytics:exclude:v1',memory='st-analytics:email';
+const labels={cv:'CV · apertura o download',tartufi:'La casa dei tartufi',st_tv:'ST TV',ricerca:'Scopri la ricerca',linkedin:'LinkedIn',github:'GitHub',email:'Email · contatto o copia',demo:'Prova la demo',codice_demo:'Codice della demo'};
+const fmt=n=>n.toLocaleString('it-IT'),day=86400000;
+function rome(){
+ const d=new Date(),date=d.toLocaleDateString('sv-SE',{timeZone:'Europe/Rome'}),hour=Number(d.toLocaleTimeString('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',hourCycle:'h23'}));
+ document.body.classList.toggle('day',hour>=6&&hour<18);
+ return Date.parse(date+'T00:00:00Z');
+}
+function date(t,opts={day:'numeric',month:'short'}){return new Date(t).toLocaleDateString('it-IT',{timeZone:'UTC',...opts})}
+const iso=t=>new Date(t).toISOString().slice(0,10);
+let token='',renew='',expires=0,epoch=0,busy=false,rows=[],period=7,today=rome();
+function storage(k,v){
+ try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);return true}catch{return false}
+}
+$('email').value=storage(memory)||'';
+$('remember').checked=!!$('email').value;
+function switches(){
+ const v=storage(skip);
+ $('exclude').setAttribute('aria-checked',String(v==='1'));
+ $('state').textContent=v==='1'?'Attivo':'Disattivo';
+ $('pref').textContent=v===false?'Memoria locale non disponibile. Controlla le impostazioni del browser.':v==='1'?'Questo browser è escluso anche dopo il logout. Ripeti l’accesso sugli altri dispositivi.':'Questo browser partecipa al conteggio. Attiva il filtro per escluderlo.';
+}
+$('exclude').onclick=()=>{
+ if(!storage(skip,storage(skip)==='1'?'0':'1')){$('pref').textContent='Impossibile salvare la preferenza.';return}
+ switches()
+};
+window.addEventListener('storage',switches);
+async function request(path,body,access){
+ const headers={apikey:key};
+ if(access)headers.Authorization='Bearer '+access;
+ if(body)headers['Content-Type']='application/json';
+ const r=await fetch(base+path,{method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined,credentials:'omit',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(16000)});
+ if(!r.ok)throw Object.assign(new Error('Supabase'),{status:r.status});
+ return r.status===204?null:r.json()
+}
+function saveSession(s){
+ if(!s.access_token||!s.refresh_token)throw Error('session');
+ token=s.access_token;renew=s.refresh_token;expires=Date.now()+1000*s.expires_in;
+}
+function closeSession(msg=''){
+ const previous=token;
+ epoch++;token=renew='';rows=[];busy=false;
+ $('dashboard').hidden=$('session').hidden=true;$('gate').hidden=false;
+ $('error').textContent=msg;$('password').value='';
+ for(const id of ['stats','clicks','chart','detail','daily','sync'])$(id).replaceChildren();
+ $('refresh').disabled=false;
+ if(previous)request('/auth/v1/logout?scope=local',{},previous).catch(()=>{});
+}
+$('out').onclick=()=>closeSession();
+$('login').onsubmit=async e=>{
+ e.preventDefault();if($('enter').disabled)return;
+ $('enter').disabled=true;$('error').textContent='';
+ try{
+ const email=$('email').value.trim();
+ const s=await request('/auth/v1/token?grant_type=password',{email,password:$('password').value});
+ saveSession(s);epoch++;
+ storage(memory,$('remember').checked?email:'');
+ if(storage(skip)===null)storage(skip,'1');
+ switches();$('gate').hidden=true;$('dashboard').hidden=$('session').hidden=false;
+ await load();
+ }catch(e){$('error').textContent=e.status===400?'Controlla email e password.':e.status===429?'Troppi tentativi. Riprova tra poco.':'Accesso non riuscito. Verifica la connessione e la configurazione Supabase.'}
+ finally{$('password').value='';$('enter').disabled=false}
+};
+async function load(){
+ if(!token||busy)return;
+ const generation=epoch;busy=true;$('refresh').disabled=true;$('sync').textContent='Aggiornamento in corso…';
+ try{
+ if(Date.now()>expires-90000){
+ const fresh=await request('/auth/v1/token?grant_type=refresh_token',{refresh_token:renew});
+ if(epoch!==generation)return;saveSession(fresh)
+ }
+ let data=[];
+ for(;;){
+ const block=await request('/rest/v1/st_daily?select=giorno,evento,totale&order=giorno.asc,evento.asc&limit=500&offset='+data.length,null,token);
+ if(generation!==epoch)return;
+ data.push(...block);if(block.length<500)break;
+ }
+ rows=data;today=rome();draw();
+ $('sync').textContent=(rows.length?'Aggiornato alle '+new Date().toLocaleTimeString('it-IT',{timeZone:'Europe/Rome'})+' · Ora italiana':'Nessun dato ancora visibile. Prova il sito da un browser non escluso.')+' · Aggiornamento ogni minuto';
+ }catch(e){
+ if(epoch!==generation)return;
+ if([400,401].includes(e.status))closeSession('Sessione non valida o scaduta. Accedi di nuovo.');
+ else $('sync').textContent='Aggiornamento non riuscito. Controlla la rete e i permessi di st_daily, poi premi Aggiorna.'+(e.status?' HTTP '+e.status:'')
+ }finally{if(generation===epoch){busy=false;$('refresh').disabled=false}}
+}
+$('refresh').onclick=load;
+setInterval(()=>{rome();if(!document.hidden)load()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+window.addEventListener('pageshow',e=>{if(e.persisted)load()});
+function draw(){
+ const views=new Map(rows.filter(r=>r.evento==='page_view').map(r=>[r.giorno,Number(r.totale)]));
+ const count=i=>views.get(iso(today-i*day))||0;
+ const sum=(n,start=0)=>Array.from({length:n},(_,i)=>count(i+start)).reduce((a,b)=>a+b,0);
+ const total=[...views.values()].reduce((a,b)=>a+b,0);
+ $('today').textContent=date(today,{day:'numeric',month:'long',year:'numeric'});
+ $('stats').innerHTML=['Oggi','Ultimi 7 giorni','Ultimi 30 giorni','Totali'].map((name,i)=>{
+ const n=[1,7,30,0][i],val=n?sum(n):total,old=n?sum(n,n):0;
+ let note=i===3?'Dall’attivazione':old?'<span class="up">'+(val>old?'+':'')+Math.round(100*(val-old)/old)+'%</span> '+(i?'sul periodo prima':'su ieri'):(i?'Periodo prima':'Ieri')+' · 0';
+ const values=Array.from({length:7},(_,k)=>i===3?total-sum(6-k):sum(n,6-k));
+ const pts=values.map((v,k)=>[k*14,36-v*32/Math.max(1,...values)]);
+ return '<div class="stat"><label>'+name+'</label><div class="flex"><strong>'+fmt(val)+'</strong><svg aria-hidden="true" width="84" height="38" viewBox="0 0 84 38">'+line(pts,38,i)+'</svg></div><footer>'+note+'</footer></div>'
+ }).join('');
+ const start=today-(period-1)*day;
+ $('range').textContent=date(start)+' – '+date(today,{day:'numeric',month:'short',year:'numeric'});
+ $('interval').textContent='Ultimi '+period+' giorni';
+ const clicks=Object.keys(labels).map(k=>[labels[k],rows.reduce((n,r)=>n+(r.evento===k&&r.giorno>=iso(start)&&r.giorno<=iso(today)?Number(r.totale):0),0)]).sort((a,b)=>b[1]-a[1]);
+ $('clicks').innerHTML=clicks.map(([name,n])=>'<div class="row">'+name+'<b>'+fmt(n)+'</b></div><div class="rail"><div style="width:'+n/Math.max(1,clicks[0][1])*100+'%"></div></div>').join('');
+ const a=Array.from({length:period},(_,i)=>[start+i*day,count(period-i-1)]);
+ $('daily').innerHTML=a.slice().reverse().map(([d,n])=>'<p>'+date(d)+'<b>'+fmt(n)+'</b></p>').join('');
+ const points=period===365?Array.from({length:12},(_,i)=>{const block=a.slice(Math.floor(i*365/12),Math.floor((i+1)*365/12));return [block[0][0],block.reduce((s,r)=>s+r[1],0),block.at(-1)[0]]}):a;
+ const chart=$('chart'),w=chart.clientWidth,h=chart.clientHeight-32,max=Math.max(...points.map(p=>p[1])),step=Math.max(1,Math.ceil(max/4)),l=38;
+ const coords=points.map((p,i)=>[l+i*(w-l-24)/(points.length-1),h-p[1]*(h-24)/(step*4)]);
+ const text=(x,y,t,c='var(--muted)')=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+c+'" font-size="12">'+t+'</text>';
+ const labelCount=period===7?7:w<400?4:6;
+ const ticks=Array.from({length:labelCount},(_,i)=>Math.round(i*(points.length-1)/(labelCount-1)));
+ chart.innerHTML=[0,1,2,3,4].map(i=>{let y=h-i*(h-24)/4;return text(15,y+4,fmt(i*step))+'<path d="M35 '+y+'H'+(w-12)+'" stroke="var(--edge)" stroke-dasharray="4 4"/>'}).join('')+line(coords,h,9)+coords.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(period===30?2:4)+'" fill="var(--base)" stroke="var(--mint)" stroke-width="2"/>'+(ticks.includes(i)?text(x,h+22,period===7?date(points[i][0],{weekday:'short'}):date(points[i][0])):'')+(period===7?text(x,y-11,fmt(points[i][1]),'var(--ink)'):'')).join('');
+ function show(i){const [t,n,end]=points[i];$('detail').textContent=date(t)+(end?' – '+date(end):'')+' · '+fmt(n)+(n===1?' visualizzazione':' visualizzazioni')}
+ show(points.length-1);
+ chart.onpointermove=e=>show(Math.max(0,Math.min(points.length-1,Math.round((e.clientX-chart.getBoundingClientRect().left-l)/(w-l-24)*(points.length-1)))));
+ chart.onpointerleave=()=>show(points.length-1);
+}
+const tabs=document.querySelectorAll('.tabs button');
+tabs.forEach(b=>b.onclick=()=>{period=+b.value;tabs.forEach(t=>t.setAttribute('aria-pressed',String(t===b)));draw()});
+window.addEventListener('resize',()=>{if(token)draw()});
+</script></body></html>
